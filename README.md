@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# English Flow - Shadowing Practice App
 
-## Getting Started
+A modern English learning application based on **shadowing** (simultaneous repetition) powered by **Azure Speech Services** and enhanced with **Azure OpenAI** for intelligent feedback.
 
-First, run the development server:
+## 🎯 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Shadowing Practice**: Listen to English phrases and repeat them while being evaluated
+- **Real-time Assessment**: 
+  - Accuracy Score
+  - Fluency Score
+  - Prosody Score
+  - Completeness Score
+  - Overall Pronunciation Score
+- **🤖 AI-Powered Feedback**: Get personalized suggestions from Azure OpenAI (NEW)
+- **Text-to-Speech**: Natural voice synthesis with professional voices
+- **Speech Recognition**: AI-powered pronunciation analysis
+- **Modern UI**: Responsive design with Tailwind CSS and shadcn components
+
+## 🚀 Quick Start
+
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Edit `.env.local` with your Azure Speech Services credentials:
+   ```
+   AZURE_SPEECH_KEY=your_key_here
+   AZURE_SPEECH_REGION=your_region_here
+   ```
+
+3. **Run development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open browser**
+   Navigate to `http://localhost:3000`
+
+## 📚 How to Use
+
+1. **Listen**: Click "Listen (TTS)" to hear the correct pronunciation
+2. **Record**: Click "Record & Evaluate" and repeat the phrase
+3. **Get Feedback**: Receive detailed pronunciation scores
+4. **Progress**: Use arrow buttons to navigate through lessons
+
+## 🔧 Setup Azure Speech Services
+
+1. Go to [Azure Portal](https://portal.azure.com)
+2. Create a **Speech Services** resource
+3. Get your API Key and Region from "Keys and Endpoint"
+4. Add them to `.env.local`
+
+## 📁 Project Structure
+
+```
+app/                    # Next.js app directory
+├── api/               # API routes
+├── page.tsx           # Main page
+└── layout.tsx         # Root layout
+
+components/           # React components
+├── ShadowingExercise.tsx
+└── ui/               # shadcn UI components
+
+hooks/                # Custom React hooks
+└── useAzureSpeech.ts
+
+lib/                  # Utilities
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🏗️ Build for Production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Tech Stack
 
-## Learn More
+- **Next.js 16** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **shadcn/ui** - Component library
+- **Azure Speech SDK** - Speech processing
 
-To learn more about Next.js, take a look at the following resources:
+## 🔐 Security
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- API keys are stored server-side only
+- Tokens are generated securely via backend API
+- No credentials exposed to client
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🐛 Troubleshooting
 
-## Deploy on Vercel
+**Missing Azure credentials?**
+- Ensure `.env.local` has `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`
+- Restart the dev server
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Microphone not working?**
+- Check browser microphone permissions
+- Use HTTPS in production (browser requirement)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Low pronunciation scores?**
+- Speak clearly and at a normal pace
+- Get closer to the microphone
+- Try matching the original phrase's rhythm
+
+## 📝 License
+
+Private project.
+
+For support, contact the project administrator.
+
+---
+
+**Welcome to English Flow! 🌊 Learn English through conscious repetition.**
